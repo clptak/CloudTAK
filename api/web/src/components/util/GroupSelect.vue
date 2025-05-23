@@ -1,11 +1,12 @@
 <template>
-    <div class='modal-body'>
-        <TablerInput
-            v-model='filter'
-            icon='search'
-            label='Channel Selection'
-            placeholder='Filter Channels...'
-        />
+    <div class='mx-2'>
+        <div class='sticky-top py-2 bg-dark border-bottom'>
+            <TablerInput
+                v-model='filter'
+                icon='search'
+                placeholder='Filter Channels...'
+            />
+        </div>
 
         <div
             v-if='props.limit'
@@ -28,8 +29,7 @@
         />
         <template v-else>
             <div
-                class='my-2 overflow-auto'
-                style='height: 25vh;'
+                class='my-2 mx-2 overflow-auto'
             >
                 <div
                     v-for='group in filtered'
@@ -77,6 +77,7 @@ import {
 const props = defineProps<{
     connection?: number,
     limit?: number,
+    active?: boolean,
     modelValue: Array<string>
 }>();
 
@@ -135,6 +136,11 @@ async function fetch() {
     JSON.parse(JSON.stringify(list)).sort((a: Group, b: Group) => {
         return (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0);
     }).forEach((channel: Group) => {
+        console.error(channel);
+        if (props.active && !channel.active) {
+            return;
+        }
+
         if (channels[channel.name]) {
             // @ts-expect-error Need to make these human readable strings instead of array to sync with type
             channels[channel.name].direction.push(channel.direction);
