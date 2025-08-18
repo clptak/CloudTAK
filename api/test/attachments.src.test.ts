@@ -55,7 +55,8 @@ test('GET: api/attachments - result', async (t) => {
                 Contents: [{
                     Key: 'attachment/123/image.png',
                     Size: 123456,
-                    LastModified: new Date(time)
+                    LastModified: new Date(time),
+                    ETag: '"123"'
                 }]
             });
         });
