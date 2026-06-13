@@ -31,19 +31,6 @@
                     v-text='reverse.LongLabel.replace(new RegExp(`^.*${reverse.ShortLabel}, `), "")'
                 />
             </div>
-            <div
-                v-if='elevation'
-                class='ms-auto text-end'
-            >
-                <div class='d-flex align-items-center text-muted'>
-                    <IconMountain
-                        size='16'
-                        stroke='1'
-                        class='me-1'
-                    />
-                    <span class='small'>{{ elevation }}</span>
-                </div>
-            </div>
         </div>
         <div
             v-else
@@ -61,12 +48,10 @@
 
 <script setup lang='ts'>
 import { ref, onMounted } from 'vue';
-import type { SearchReverseReverse, SearchReverseElevation } from '../../../types.ts';
+import type { SearchReverseReverse } from '../../../types.ts';
 import { server } from '../../../std.ts';
-import { useMapStore } from '../../../stores/map.ts';
 import {
-    IconMapPin,
-    IconMountain
+    IconMapPin
 } from '@tabler/icons-vue';
 import {
     TablerLoading,
@@ -78,42 +63,20 @@ const props = defineProps<{
     latitude: number;
 }>();
 
-const mapStore = useMapStore();
-
 const loading = ref(true);
 const error = ref<Error | undefined>();
 const reverse = ref<SearchReverseReverse['reverse']>(null);
-const elevation = ref<SearchReverseElevation['elevation']>(null);
 
 onMounted(async () => {
     try {
-        let terrainElevation: number | undefined;
-        try {
-            const raw = mapStore.map.queryTerrainElevation([props.longitude, props.latitude]);
-            terrainElevation = raw !== null ? raw : undefined;
-        } catch {
-            // No terrain data available
-        }
+        const { data, error: reqError } = await server.GET('/api/search/reverse/{:longitude}/{:latitude}/reverse', {
+            params: {
+                path: { ':longitude': props.longitude, ':latitude': props.latitude },
+            },
+        });
 
-        const [reverseRes, elevationRes] = await Promise.all([
-            server.GET('/api/search/reverse/{:longitude}/{:latitude}/reverse', {
-                params: {
-                    path: { ':longitude': props.longitude, ':latitude': props.latitude },
-                },
-            }),
-            server.GET('/api/search/reverse/{:longitude}/{:latitude}/elevation', {
-                params: {
-                    path: { ':longitude': props.longitude, ':latitude': props.latitude },
-                    query: { elevation: terrainElevation },
-                },
-            }),
-        ]);
-
-        if (reverseRes.error) throw new Error(String(reverseRes.error));
-        if (elevationRes.error) throw new Error(String(elevationRes.error));
-
-        reverse.value = reverseRes.data.reverse;
-        elevation.value = elevationRes.data.elevation;
+        if (reqError) throw new Error(String(reqError));
+        reverse.value = data.reverse;
     } catch (err) {
         error.value = err instanceof Error ? err : new Error(String(err));
     } finally {
