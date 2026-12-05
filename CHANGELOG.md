@@ -24,10 +24,46 @@
 
 ### Pending Release
 
+### v14.10.0 - 2026-12-05
+
+- :rocket: Add Point Snapping Support
+- :rocket: Add Undo/Repo Support
+- :bug: Fix bug where radial menu would open after dropping a point if a clickable overlay was present
+
+### v14.9.0 - 2026-12-04
+
+- :arrow_up: Update to Capacitor 9 - mobile builds now require iOS 16+ & Android 8.0+ (API 26), and target Android 17 (API 37)
+
+### v14.8.2 - 2026-12-04
+
+- :rocket: introduce true north angle to destination when navigating as the crow flies
+- :rocket: Add NavTo buttons on CoreEvent & CoreDevice
+- :rocket: Support GPX import in events processor
+
+### v14.8.1 - 2026-12-04
+
+- :bug: Stack updates no longer reset the API & Events services to their starting task count: `DesiredCount` is left to autoscaling and `ApiDesiredCount` is the autoscaling minimum
+- :rocket: API ELB health check tolerates a busy task: 10s timeout, 5 consecutive failures before a task is replaced
+
+### v14.8.0 - 2026-12-04
+
+- :tada: Importing an ArcGIS FeatureServer or MapServer layer as a basemap returns the images its style draws with as an Iconset, and the style's `icon-image` & `fill-pattern` reference them as `<iconset uid>:<icon name>`
+- :tada: `POST /api/basemap` accepts an Iconset with its Icons in `iconset` and creates it alongside a Vector basemap, removing it again if the basemap cannot be created
+- :tada: The basemap editor previews the icons that will be imported with a basemap
+- :tada: The feature view shows the Overlay or Basemap a feature was rendered from and links to it
+- :rocket: `/menu/overlays?overlay=<id>` opens the Overlays menu with that overlay expanded
+- :rocket: Icons shown in the UI are outlined so that white or black icons stay visible in both the light & dark themes
+- :rocket: Responses from external services (ArcGIS, TileJSON, Integration READMEs) are size limited and are fetched through `@tak-ps/node-safeurl`
+- :rocket: The ArcGIS token is only sent to image URLs on the same origin as the service
+- :rocket: API limits are collected in `api/stateless/lib/constants.ts`, renamed from `limits.ts`
+- :rocket: GeoPDF imports render the page once at a DPI matched to a web mercator zoom level and store tiles as WebP
+- :white_check_mark: Add tests for ESRI Iconset generation, basemap Iconset creation and ESRI auth header scoping
+- :arrow_up: Update `@tak-ps/node-safeurl` to `1.10.0`
+
 ### v14.7.0 - 2026-12-03
 
-- :arrow_up: Update MediaMTX to latest version 
-- :rocket: Add `cloudtak` SemVer field to allow plugins to specify their required CloudTAK Client UI version 
+- :arrow_up: Update MediaMTX to latest version
+- :rocket: Add `cloudtak` SemVer field to allow plugins to specify their required CloudTAK Client UI version
 - :rocket: Per Plugin server side settings storage, exposed to bundles as `api.settings` - Closes: https://github.com/dfpc-coe/CloudTAK/issues/2096
 - :rocket: Share `maplibre-gl` with runtime plugin bundles so they can register custom protocols - Closes: https://github.com/dfpc-coe/CloudTAK/issues/2084
 
@@ -42,7 +78,7 @@
 
 - :tada: Support child/parent relationships on profile overlays in the API & Database
 - :tada: Allow a user to create a personal live stream to quickly get a video feed populating on the map from an EUD
-- :rocket: Tweak Fav/Star UX for icon selection - Closes: https://github.com/dfpc-coe/CloudTAK/issues/2092 
+- :rocket: Tweak Fav/Star UX for icon selection - Closes: https://github.com/dfpc-coe/CloudTAK/issues/2092
 - :tada: A live stream is attached to the user's own position report, so anyone who can see the user on the map can open their camera, and is withdrawn when the stream stops
 - :tada: A red `LIVE` map control is shown for as long as the device is streaming and returns to the stream menu
 - :rocket: `POST /api/video/lease` returns the stream & read credentials issued for a `secure` lease instead of the lease as it was before they were generated
