@@ -13,7 +13,7 @@ import Mapping from '../../common/mapping.js';
 import { connectionMemberChannels, ensureMemberChannels } from '../../common/control/tak-channels.js';
 import { uniqueViolation } from '../lib/pg-error.js';
 import LayerControl from '../lib/control/layer.js';
-import * as Default from '../lib/limits.js';
+import * as Default from '../lib/constants.js';
 
 const MappingQuery = Type.Union([Type.Null(), Type.String({ minLength: 1 })], {
     description: 'JSONata query evaluated against each record - null matches every record',
@@ -68,7 +68,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
         const channels = Array.isArray(field) ? field : (field as { value?: unknown } | undefined)?.value;
         if (!Array.isArray(channels) || !channels.length) return;
 
-        const member = await connectionMemberChannels(config, await config.models.Connection.from(connectionid));
+        const member = await connectionMemberChannels(config, await config.models.Connection.from(connectionid), channels.map(Number));
         ensureMemberChannels(member, channels.map(Number), 'the Connection is');
     }
 
