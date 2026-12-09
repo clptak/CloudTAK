@@ -24,6 +24,32 @@
 
 ### Pending Release
 
+- :tada: Selecting a Form on the Forms page now lists its Responses, with the ability to view, edit & delete them
+- :tada: Add a `Fill In` button to each Form on the Forms page & a `New Response` button to the Response list to submit a Response without an associated Event
+- :rocket: Use the `TablerTableHeader` & `TablerTableFooter` components from `@tak-ps/vue-tabler` in place of local copies
+- :rocket: Make the `POST /api/proxy` response size limit and timeout configurable via `proxy::max_response_bytes` & `proxy::timeout_ms`, editable from the Plugin Proxy admin config
+- :rocket: `proxy::whitelist` entries are now objects (`{ origin, max_response_bytes?, timeout_ms? }`) that can override either limit per origin - existing whitelists are migrated automatically. Clients that set `proxy::whitelist` via `/api/config` must now send objects instead of strings
+- :rocket: `POST /api/proxy` now returns a `504` when the upstream does not respond within the configured timeout
+- :rocket: Redesign the Admin config pages with a consistent card layout
+
+### v14.13.1 - 2026-12-08
+
+- :bug: Allow Octet-Stream tiles in PMTiles Task
+
+### v14.13.0 - 2026-12-08
+
+- :tada: Introduce Core Event retention policy - closed Events are removed a configurable number of days after they end, open Events are never removed
+- :tada: Introduce StyleJSON import - Closes https://github.com/dfpc-coe/CloudTAK/issues/676
+- :tada: Automatically add Cloud Optimized imported files to the map as Overlays - Closes https://github.com/dfpc-coe/CloudTAK/issues/581
+- :rocket: Introduce `<sensor>` support when the user is livestreaming and device hardware allows it
+- :bug: Single Service Worker Version Check - Closes: https://github.com/dfpc-coe/CloudTAK/issues/1670
+- :bug: Fix bug in vue-tabler that would result in menu icons not being clickable in the PWA
+- :bug: Ensure `missionpackage` keyword is retained when changing keywords
+
+### v14.12.1 - 2026-12-08
+
+- :bug: Keyboard would occasionally cover content after Cap9 upgrade
+
 ### v14.12.0 - 2026-12-07
 
 - :tada: Send a push notification to a user's mobile devices when they receive a Chat message, unless they have muted the Chatroom
