@@ -159,6 +159,7 @@ export default defineConfig(() => {
     const symlinkAliases = [symlinkedHostAlias, symlinkedPluginAlias];
 
     return {
+        tsconfig: path.resolve(import.meta.dirname, './tsconfig.json'),
         define: {
             'import.meta.env.HASH': JSON.stringify(Math.random().toString(36).substring(2, 15)),
         },
@@ -206,6 +207,7 @@ export default defineConfig(() => {
                 { find: '@tak-ps/cloudtak', replacement: path.resolve(import.meta.dirname, './plugin.ts') },
                 { find: '@', replacement: path.resolve(import.meta.dirname, './src') },
                 { find: '@cloudtak/api-types', replacement: path.resolve(import.meta.dirname, '../api/derived-types.d.ts') },
+                { find: '@cloudtak/tiles-types', replacement: path.resolve(import.meta.dirname, '../tasks/pmtiles/derived-types.d.ts') },
             ],
         },
         build: {
