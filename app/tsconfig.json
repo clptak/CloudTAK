@@ -90,6 +90,8 @@
   "exclude": [
     "**/node_modules",
     "plugins/*/dist",
-    "plugins/*/vite.config.ts"
+    "plugins/*/vite.config.ts",
+    "plugins/*/server",
+    "plugins/*/vite.bundle.config.ts"
   ]
 }
