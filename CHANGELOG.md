@@ -24,6 +24,24 @@
 
 ### Pending Release
 
+### v14.20.3 - 2026-12-23
+
+- :bug: A file upload that is cut off before its closing boundary could stop the API - every multipart upload route now reads the request through a shared handler that returns a `400` to the sender - Credit @beartester34
+- :bug: Uploading an Attachment with a file name over 255 bytes could stop the API - the temporary file no longer uses the name provided by the client and is removed after every upload - Credit @beartester34
+
+### v14.20.2 - 2026-12-22
+
+- :bug: The image proxy endpoint could be used to craft an HTML response that would be executed by the browser - `POST /api/proxy` now refuses any request with a `Content-Type` not strictly of a supported image type - Credit @beartester34
+
+### v14.20.1 - 2026-12-22
+
+- :bug: A malformed WebSocket frame closes only the socket that sent it and no longer stops the API - https://github.com/dfpc-coe/CloudTAK/security/advisories/GHSA-4hvp-f69q-5w75
+- :bug: Core Form schemas can no longer crash or stall the API - `$async` schemas are refused and `pattern` keywords are evaluated in linear time with RE2, which does not support lookaround or backreferences - https://github.com/dfpc-coe/CloudTAK/security/advisories/GHSA-rw85-962x-wqc2
+- :bug: Sharing a Data Package uses only the file name of each Asset & attachment, so a name containing a path can no longer place the file outside the package
+- :arrow_up: Update `@tak-ps/node-cot@14.66.2` in the API, web app & Events task - Data Packages whose ZIP entries, Manifest or file names point outside of the package are refused, so an uploaded or imported package can no longer read or write files elsewhere on the server
+- :arrow_up: Update the Events, PMTiles & Retention tasks to `oxlint@1.99` & `oxlint-tsgolint@7.1`, adding `gcompat` to the Alpine images for the type-aware linter
+- :arrow_up: Generate the Plugin API docs with `typedoc-ts7`
+
 ### v14.20.0 - 2026-12-22
 
 - :tada: Sign in with an OIDC Identity Provider (SSO) - the Authorization Code flow is implemented behind the existing `oidc::*` settings, where the `Sign in with SSO` button previously returned a 404 - https://github.com/dfpc-coe/CloudTAK/issues/661
