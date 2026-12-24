@@ -48,6 +48,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     await schema.get('/takportal/locate/meta', {
         name: 'Locator form meta',
         ...common,
+        security: Auth.security({}),
         res: Type.Any(),
     }, async (req, res) => {
         try {
@@ -60,6 +61,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     await schema.get('/takportal/locate/missions', {
         name: 'Locator missions for a channel',
         ...common,
+        security: Auth.security({}),
         query: Type.Object({
             channel: Type.Optional(Type.String()),
         }),
@@ -75,6 +77,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     await schema.get('/takportal/locate/locators', {
         name: 'List locators',
         ...common,
+        security: Auth.security({}),
         res: Type.Any(),
     }, async (req, res) => {
         try {
@@ -87,6 +90,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     await schema.post('/takportal/locate/locators', {
         name: 'Create locator',
         ...common,
+        security: Auth.security({}),
         body: Type.Any(),
         res: Type.Any(),
     }, async (req, res) => {
@@ -100,6 +104,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     await schema.patch('/takportal/locate/locators/:id', {
         name: 'Update locator',
         ...common,
+        security: Auth.security({}),
         params: Type.Object({ id: Type.String() }),
         body: Type.Any(),
         res: Type.Any(),
@@ -114,6 +119,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     await schema.delete('/takportal/locate/locators/:id', {
         name: 'Delete locator',
         ...common,
+        security: Auth.security({}),
         params: Type.Object({ id: Type.String() }),
         res: Type.Any(),
     }, async (req, res) => {
@@ -127,6 +133,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     await schema.post('/takportal/locate/locators/:id/archive', {
         name: 'Archive locator',
         ...common,
+        security: Auth.security({}),
         params: Type.Object({ id: Type.String() }),
         res: Type.Any(),
     }, async (req, res) => {
@@ -140,6 +147,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     await schema.post('/takportal/locate/locators/:id/reactivate', {
         name: 'Reactivate locator',
         ...common,
+        security: Auth.security({}),
         params: Type.Object({ id: Type.String() }),
         res: Type.Any(),
     }, async (req, res) => {
@@ -153,6 +161,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     await schema.post('/takportal/locate/locators/:id/manual-ping', {
         name: 'Manual locator ping',
         ...common,
+        security: Auth.security({}),
         params: Type.Object({ id: Type.String() }),
         res: Type.Any(),
     }, async (req, res) => {
@@ -166,6 +175,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     await schema.get('/takportal/locate/locators/:id/report.pdf', {
         name: 'Locator PDF report',
         ...common,
+        security: Auth.security({}),
         params: Type.Object({ id: Type.String() }),
         res: Type.Any(),
     }, async (req, res) => {
@@ -179,6 +189,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     await schema.get('/takportal/locate/locators/:id/history', {
         name: 'Locator ping history',
         ...common,
+        security: Auth.security({}),
         params: Type.Object({ id: Type.String() }),
         query: Type.Object({
             limit: Type.Optional(Type.Integer()),
@@ -195,6 +206,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     await schema.post('/takportal/locate/locators/:id/send-link-sms', {
         name: 'Send locator link SMS (TAK Portal SMS)',
         ...common,
+        security: Auth.security({}),
         params: Type.Object({ id: Type.String() }),
         body: Type.Any(),
         res: Type.Any(),

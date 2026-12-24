@@ -2,7 +2,7 @@ import { Type } from '@sinclair/typebox';
 import { sql } from 'drizzle-orm';
 import Schema from '@openaddresses/batch-schema';
 import Err from '@openaddresses/batch-error';
-import Auth, { AuthUserAccess } from '../../common/auth.js';
+import Auth from '../../common/auth.js';
 import type ConfigStateless from '../config.js';
 
 type SettingsRow = {
@@ -38,6 +38,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
         name: 'Get locator portal settings',
         group: 'Locator',
         description: 'TAK Portal base URL and the TAK channel whose members may create locators.',
+        security: Auth.security({}),
         res: Type.Object({
             channel: Type.String(),
             takPortalUrl: Type.String(),
@@ -55,6 +56,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
         name: 'Save locator portal settings',
         group: 'Locator',
         description: 'Set the TAK Portal base URL for one TAK channel (system admin only).',
+        security: Auth.security({ admin: true }),
         body: Type.Object({
             channel: Type.String(),
             takPortalUrl: Type.String(),
@@ -66,7 +68,7 @@ export default async function router(schema: Schema, config: ConfigStateless) {
     }, async (req, res) => {
         try {
             const user = await Auth.as_user(config, req);
-            if (user.access !== AuthUserAccess.ADMIN) {
+            if (!user.is_admin()) {
                 throw new Err(403, null, 'System admin access required');
             }
 
