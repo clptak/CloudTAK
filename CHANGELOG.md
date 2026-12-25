@@ -24,6 +24,45 @@ t CHANGELOG
 
 ### Pending Release
 
+### v14.21.11 - 2026-12-24
+
+- :bug: The Tile Server read a hosted file directly from storage when a `hosted` Basemap pointing at it was used for a composite, hillshade or slope tile, without checking that the file could be opened by the requester - a logged in user who knew the owner & ID of another user's file could read its tiles. A file is now only read when the Basemap URL carries a token issued for that file - Credit Ahmad Taufiq Nashrulloh - BTY-2026-12-24-Hosted-Basemap-Ownership-Check
+- :bug: A GeoChat announcing the deletion of a Chat Group was trusted by the sender UID it carried, allowing a TAK client using the UID of the owner to delete a Group owned by a CloudTAK user. A Group owned by a user of the server is now only deleted through `DELETE /api/chatroom/:chatroom` - Credit Ahmad Taufiq Nashrulloh - BTY-2026-12-24-GeoChat-Group-Delete-Sender-Not-Verified
+
+### v14.21.10 - 2026-12-24
+
+- :bug: `POST /api/connection/:connectionid/video/lease` allowed a Connection or Layer token to create a permanent Video Lease. Permanent Leases are now limited to System Admins, as they already were when editing a Lease - Credit @jodzskuy - BTY-2026-12-24-Connection-Token-Permanent-Video-Lease
+
+### v14.21.9 - 2026-12-24
+
+- :bug: `PATCH /api/marti/package/:uid` allowed any user sharing an active channel with a Data Package to change its keywords, channels & expiration. It is now limited to the submitter of the Data Package or a System Admin, as `DELETE` already was - #1576 - BTY-2026-12-24-Data-Package-Non-Owner-Metadata-Edit
+- :bug: The attribution of a Basemap was written to the map as HTML - it is now reduced to text & `http(s)` links - Credit @Pig-Tail - BTY-2026-12-23-Basemap-Attribution-Stored-XSS
+- :bug: `GET /api/core/entity/:entity/blob/:blob/raw` returned the `Content-Type` chosen by the uploader, allowing an uploaded file to be loaded as a same-origin script. Anything other than a PNG, JPEG, WebP or GIF image is now returned as `application/octet-stream` - Credit @Pig-Tail - BTY-2026-12-23-Basemap-Attribution-Stored-XSS
+
+### v14.21.8 - 2026-12-24
+
+- :bug: Data Package uploads, and the attachments added when a Data Package or Mission Package is built, were read into memory in full - a logged in user could exhaust the memory of the API with a large file. They are now streamed to disk or directly from storage - Credit @ferinode - BTY-2026-12-23-Upload-Size-Limits
+- :bug: The TAK XML upload of `PUT /api/basemap` had no size limit - it is now limited to 1MB
+- :rocket: A multipart upload larger than its size limit now returns a `413` instead of a truncated file - Plugin Bundle uploads over the limit return `413` where they returned `400`
+
+### v14.21.7 - 2026-12-24
+
+- :bug: The passwords of a secure Video Lease were 6 characters from `Math.random()` - short enough to guess against the unauthenticated `POST /api/video/auth` for anyone knowing the path & ID of the Lease. They are now 24 characters from a cryptographic source. The credentials of existing Leases are unchanged until rotated - Credit leviabdul03 - BTY-2026-12-23-Secure-Lease-Weak-Credentials
+
+### v14.21.6 - 2026-12-24
+
+- :bug: `GET /api/video/active` returned the `proxy` source of a Video Lease to any logged in user holding its read URL - for a camera source this is the camera address, including any username & password in it, and the user did not have to own the Lease or be a member of its channel. The source is no longer returned, `metadata.proxy` is replaced by `metadata.source_hls`, which the player uses to pick its default protocol - Credit @beartester34 - BTY-2026-12-22-View-Only-Video-Link-Camera-Credentials
+- :bug: Remove Board placements of Events that are not shared with the channel of the Board
+
+### v14.21.5 - 2026-12-24
+
+- :bug: The PMTiles task log recorded the full request URL, including the `token` query parameter of tile requests. The value of `token` is no longer written to the log - Credit @takwerx-agent - BTY-2026-11-29-Request-Log-Login-Tokens
+
+### v14.21.4 - 2026-12-24
+
+- :rocket: Index Board placements by Event - updating an Event looks up the Boards it sits on, which scanned the table
+- :bug: The API request log and the nginx access log recorded the full request URL, including the `token` query parameter used by the WebSocket, download links & tiles - anyone able to read the container log could reuse a login token until it expired. The value of `token` is no longer written to either log - Credit @takwerx-agent - BTY-2026-11-29-Request-Log-Login-Tokens
+
 ### v14.21.3 - 2026-12-24
 
 - :bug: Layer Filter, Style & Mapping queries were evaluated with no limit - an Agency Admin, or a Connection or Layer token for a Connection with an Outgoing Layer, could save a filter that never finishes or a slow regular expression and stop the service evaluating it for every user. Queries are now limited to 100ms, a bounded recursion depth & sequence length, and their regular expressions are matched in linear time. A filter that exceeds a limit is suspended and its features withheld until restart. Regular expressions using lookarounds or backreferences are no longer supported and are rejected on save - Credit @beartester34 - BTY-2026-12-24-Layer-Filter-Query-Hub-Freeze
