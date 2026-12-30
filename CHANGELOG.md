@@ -24,6 +24,13 @@ t CHANGELOG
 
 ### Pending Release
 
+### v14.23.1 - 2026-12-30
+
+- :bug: Hide Radial Edit button when CoT is machine created
+- :bug: Don't cache 404s forever
+- :rocket: The internal hub load balancer writes access and connection logs to the VPC's log bucket under the `<stack>-hub` prefix
+- :bug: The iOS app now requires iOS 16.4 - the web build does not load on 16.0 to 16.3, where the screen stayed blank - Closes: https://github.com/dfpc-coe/CloudTAK/issues/2251
+
 ### v14.23.0 - 2026-12-30
 
 - :tada: A video with MISB 0601 (KLV) metadata now shows the camera's ground footprint on the map while its window is open, and a new `Show on map` button draws the live picture inside it (WebRTC playback only) - Closes: https://github.com/dfpc-coe/CloudTAK/issues/2220
