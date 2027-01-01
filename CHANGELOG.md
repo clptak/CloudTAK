@@ -24,6 +24,36 @@ t CHANGELOG
 
 ### Pending Release
 
+### v14.26.0 - 2027-01-01
+
+- :tada: Plugin API: `api.feature.actions` adds actions to the radial menu and to the button row and More menu of the CoT, Event, Device and Query views. An action names the subjects it applies to (`cot`, `feature`, `point`, `entity`) and the surfaces it is offered on (`radial`, `toolbar`, `menu`)
+- :tada: Plugin API: `api.cot.sections` adds sections to the Details tab of the CoT view, each able to offer itself in the More menu while the property it edits is unset
+- :tada: Plugin API: `api.query` adds panels to the Query view
+- :rocket: Plugin API: everything a plugin registers other than its routes is removed after `disable()` - menu items, controls, feature actions, CoT sections, Query panels, bottom bar items, floating panes and history popups & styles. Plugins must register in `enable()`, anything registered in `install()` is not restored after the first `disable()`
+- :rocket: Radial menu actions, CoT view sections and Query panels are registered by core plugins through the Plugin API, with new `cot`, `sensors` and `query` core plugins. Route names and paths are unchanged
+- :rocket: `Navigate` is registered once by the Routes plugin and shown in the CoT, Event, Device and Query views
+- :rocket: The `Add ...` entries in the More menu of a CoT follow the order of the sections they add, and `Buffer` uses the same icon there as in the radial menu
+- :bug: The radial menu offered `Play` for a CoT with a video block but no URL, which did nothing
+- :bug: A radial menu opened on a marker that has since been removed closes instead of offering `Details`
+- :arrow_up: Update `@tak-ps/node-tak` to 12.54.1 - the file configuration of TAK Server 5.8-RELEASE105 could not be read, as the server answers `400` rather than `404` on `/Marti/api/files/config` and the fallback to `/files/api/config` never ran - Closes: https://github.com/dfpc-coe/node-tak/issues/55
+- :white_check_mark: Add tests for the feature action, CoT section and Query panel registries, the core registrations, the radial menu, the Query view and navigation targets
+- :white_check_mark: The import notification test ignores the periodic `status` WebSocket message, which could arrive before the import message
+
+### v14.25.0 - 2026-12-31
+
+- :bug: The accuracy of a user's own position was lost when it was converted to CoT, so TAK Server received `ce` 9999999, and every GPS fix sent over the WebSocket was arbitrated as a manual location - Closes: https://github.com/dfpc-coe/CloudTAK/issues/2157
+- :tada: Add a `Share Link` button to the video window, disabled unless the Video Lease is secure, creating a link to watch the stream in a browser without a CloudTAK account. The link expires after a duration chosen when it is created (7 days at most) and stops working when the read credentials of the lease are rotated
+- :rocket: A Video Lease lists RTSPS and RTMPS addresses when the Media Server has encryption turned on for them, and each protocol shows whether it is encrypted
+- :rocket: UI revamp to make the lease process clearer
+- :rocket: Playing a stream from a Video Lease on the CloudTAK Media Server explains an expired, deleted or not yet loaded lease and an offline stream instead of `Media Server Error`
+- :bug: Playing a secure Video Lease by its ID did not send the read username & password to the Media Server, which answered `401`
+- :bug: KML icons from different URLs with the same file name keep their own picture
+- :bug: KML icons from URLs that do not end in a lowercase extension, such as `.PNG` or no extension at all, are shown on their features
+- :bug: KML features keep their original icon reference when the Iconset can not be created
+- :bug: A KML icon name containing pattern characters, such as `{a,b}` or `*`, is matched as a literal file name - a crafted name could stall the import indefinitely
+- :rocket: Remote KML icons are limited to 1MB each and 500 per import, and are given 10 seconds to download
+- :rocket: An import that runs for more than 6 hours is stopped and marked as failed
+
 ### v14.24.0 - 2026-12-31
 
 - :arrow_up: Enforce TLS 1.3 on ALB termination - ELBSecurityPolicy-TLS13-1-3-FIPS-PQ-2025-09
@@ -110,6 +140,7 @@ t CHANGELOG
 - :rocket: Tile Server: upstream tiles are checked once, as the connection is made, instead of also resolving the hostname ahead of each request
 - :rocket: Import Worker: hardened the processing of uploaded files against a tool reaching the worker's secrets. GDAL, Tippecanoe & PMTiles are started with only the environment variables they need to find their binaries, libraries & data files; each worker thread is given a user-scoped token that expires instead of `SigningSecret`, which is dropped from the environment once the pool has it; and the conversion tools run as an unprivileged user in the Docker image, which can be changed with `CHILD_RUN_AS` - Credit @JuanAlfonsus, xbyteid & @beartester34 - BTY-2026-12-26-Import-Worker-Secret-Through-Raster-Sidecar
 - :bug: A WebRTC stream in the video player showed a play button over the playing video and no controls (pause, mute, fullscreen) - Closes: https://github.com/dfpc-coe/CloudTAK/issues/2218
+- :rocket: Settings > Sessions shows what a login session was made with (Android app, iOS app, Web browser or Script) instead of the parsed browser, worked out from the stored user agent, and shows the date before the first address of the forwarded chain so a long address cannot push it out of the row
 
 ### v14.21.13 - 2026-12-25
 
